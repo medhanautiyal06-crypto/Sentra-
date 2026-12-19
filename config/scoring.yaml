@@ -1,0 +1,39 @@
+# Ranking score and timing settings. Change numbers here, not in code.
+#
+# S(H) = w_match*M + w_resources*R + w_time*T + w_freshness*F   (each part 0-100)
+weights:
+  match: 0.40       # M: share of "preferred" facilities present
+  resources: 0.25   # R: free beds, capped
+  time: 0.20        # T: how far inside the time limit
+  freshness: 0.15   # F: how recent the hospital's status is
+
+# R = min(free beds, cap) / cap * 100
+# ICU beds count when an ICU bed is a must-have, otherwise ER beds count.
+resource_bed_cap: 3
+
+# F bands: first band whose max_hours is above the status age wins; else 0.
+freshness_bands:
+  - {max_hours: 1, score: 100}
+  - {max_hours: 3, score: 70}
+  - {max_hours: 6, score: 40}
+
+# Maximum travel time by severity, in minutes.
+time_limits_min:
+  critical: 30
+  serious: 60
+  stable: 90
+
+# If nothing suitable is inside the limit, non-critical patients may go to
+# the best hospital within limit * this factor (and the coordinator is told).
+non_critical_stretch: 1.5
+
+# Acceptance flow timers in seconds (divided by DEMO_SPEED at run time).
+acceptance:
+  fan_out: 3                # hospitals asked at the same time
+  late_accept_wait_s: 30    # wait for a higher-ranked reply after a lower one accepts
+  response_timeout_s: 90    # then ask the next hospitals
+
+# Fallback travel-time estimate when OSRM is unavailable.
+fallback_routing:
+  detour_factor: 1.4        # roads are longer than a straight line
+  speed_kmh: 40

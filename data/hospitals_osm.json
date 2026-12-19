@@ -552,14 +552,6 @@
     "district": "Dehradun"
   },
   {
-    "osm_id": "node/7479937267",
-    "name": "Subharti Hospital and College",
-    "type": "unknown",
-    "lat": 30.34374,
-    "lon": 77.966461,
-    "district": "Dehradun"
-  },
-  {
     "osm_id": "node/6950590580",
     "name": "Surya Hospital, Dehradun",
     "type": "unknown",

@@ -1,5 +1,5 @@
 """Response shapes for the API (Pydantic)."""
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class HospitalOut(BaseModel):
@@ -24,3 +24,20 @@ class HospitalOut(BaseModel):
     stale: bool
     availability: str
     simulated: bool
+
+
+class Assessment(BaseModel):
+    """The crew's big-button answers. Everything is yes/no: no typing."""
+    conscious: bool
+    head_injury: bool = False
+    heavy_bleeding: bool = False
+    breathing_trouble: bool = False
+    spine_injury: bool = False
+    limb_fracture: bool = False
+    minor_only: bool = False
+
+
+class CaseIn(BaseModel):
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+    assessment: Assessment

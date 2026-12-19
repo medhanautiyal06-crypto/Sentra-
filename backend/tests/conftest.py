@@ -10,3 +10,6 @@ os.environ["DATABASE_URL"] = f"sqlite:///{_tmp.as_posix()}"
 
 # Make scripts/ importable for tests of the seed script.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+
+# Make tests/helpers.py importable as `helpers`.
+sys.path.insert(0, str(Path(__file__).resolve().parent))

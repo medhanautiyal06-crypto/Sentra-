@@ -121,11 +121,19 @@ def exclusion_reason(name: str) -> str | None:
     return None
 
 
+# Words too common to identify a hospital ("Government Hospital X" and
+# "Government Hospital Y" are different places).
+GENERIC_WORDS = {"hospital", "and", "the", "government", "govt", "general", "doon", "dehradun",
+                 "city", "dr", "sri", "shri", "st", "new", "community", "health", "medical"}
+
+
 def name_key(name: str) -> str:
-    """Short comparable form: 'Param Hospital, Dehradun' -> 'param'."""
+    """First distinctive word: 'SUBHARTI HOSPITAL' and 'Subharti Hospital and
+    College' both give 'subharti'. Combined with the 1 km distance check in
+    dedupe(), this catches one hospital mapped twice."""
     first = re.split(r"[,;(]", name)[0].lower()
-    words = [w for w in re.findall(r"[a-z]+", first) if w not in {"hospital", "and", "the"}]
-    return " ".join(words[:2])
+    words = [w for w in re.findall(r"[a-z]+", first) if w not in GENERIC_WORDS]
+    return words[0] if words else first
 
 
 def dedupe(hospitals: list[dict]) -> tuple[list[dict], list[dict]]:

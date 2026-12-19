@@ -1,0 +1,91 @@
+# =============================================================================
+# LifeLink triage rules
+#
+# DRAFT - NOT YET REVIEWED BY A DOCTOR. Do not use for real patients.
+# A qualified emergency physician must review every rule, severity and
+# facility requirement before this could be used outside a demo.
+#
+# How it works (backend/app/engine/triage.py):
+#   1. The crew's answers become flags: conscious, head_injury, heavy_bleeding,
+#      breathing_trouble, spine_injury, limb_fracture, minor_only.
+#      "not_conscious" is the opposite of "conscious".
+#   2. A rule matches when ALL flags in `all` are true and NONE in `none` are.
+#   3. If several rules match: every must_have from every matched rule is
+#      required, and the highest severity wins.
+#   4. If no rule matches, the first matching fallback rule is used and the
+#      case is flagged for the coordinator (these fallbacks need review most).
+#
+# Facility names used below (checked in engine/filtering.py):
+#   er_bed            free ER bed            icu_bed       free ICU bed
+#   ct                CT scanner             neurosurgeon  neurosurgeon on duty
+#   emergency_surgery emergency surgery      blood_bank    blood bank
+#   orthopaedics      orthopaedics           xray          X-ray
+#   operation_theatre operation theatre
+# A must_have entry can also be {any_of: [a, b]}: at least one is needed.
+# =============================================================================
+
+severity_order: [stable, serious, critical]   # lowest to highest
+
+rules:
+  - id: head_injury_unconscious
+    label: Unconscious or confused + head injury
+    all: [not_conscious, head_injury]
+    severity: critical
+    must_have: [er_bed, ct, neurosurgeon, icu_bed]
+    preferred: [blood_bank]
+
+  - id: heavy_bleeding
+    label: Heavy bleeding that won't stop
+    all: [heavy_bleeding]
+    severity: critical
+    must_have: [emergency_surgery, blood_bank]
+    preferred: [icu_bed]
+
+  # The crew screen has one "breathing trouble" button; it stands for the
+  # table row "chest injury + difficulty breathing".
+  - id: chest_breathing
+    label: Chest injury + difficulty breathing
+    all: [breathing_trouble]
+    severity: critical
+    must_have: [emergency_surgery, icu_bed]
+    preferred: [ct]
+
+  - id: spine_injury
+    label: Suspected spine or neck injury
+    all: [spine_injury]
+    severity: serious
+    must_have: [ct, {any_of: [orthopaedics, neurosurgeon]}]
+    preferred: [icu_bed]
+
+  - id: limb_fracture
+    label: Limb fracture, conscious and stable
+    all: [limb_fracture, conscious]
+    severity: serious
+    must_have: [xray, orthopaedics]
+    preferred: [operation_theatre]
+
+  - id: minor_only
+    label: Minor cuts and bruises, fully alert
+    all: [minor_only, conscious]
+    none: [head_injury, heavy_bleeding, breathing_trouble, spine_injury, limb_fracture]
+    severity: stable
+    must_have: [er_bed]
+    preferred: []
+
+# Used only when no rule above matches. Added by the team to cover gaps in
+# the table (e.g. unconscious with no head injury, or a conscious patient
+# with a head injury). NEEDS DOCTOR REVIEW.
+fallback_rules:
+  - id: fallback_unconscious
+    label: Unconscious, no other rule matched (fallback)
+    all: [not_conscious]
+    severity: critical
+    must_have: [er_bed, icu_bed]
+    preferred: [ct, emergency_surgery]
+
+  - id: fallback_default
+    label: No rule matched (fallback)
+    all: []
+    severity: serious
+    must_have: [er_bed]
+    preferred: [ct]

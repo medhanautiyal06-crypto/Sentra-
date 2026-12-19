@@ -8,8 +8,10 @@ from sqlalchemy.orm import Session
 
 from . import settings
 from .db import Base, SessionLocal, engine, get_session
-from .models import STALE_AFTER_HOURS, Hospital
-from .schemas import HospitalOut
+from .engine.ranking import rank_hospitals
+from .models import STALE_AFTER_HOURS, Case, Hospital
+from .routing.eta import fallback_etas
+from .schemas import CaseIn, HospitalOut
 from .seed_loader import load_hospitals
 
 
@@ -64,3 +66,31 @@ def get_hospital(hospital_id: int, session: Session = Depends(get_session)):
     if h is None:
         raise HTTPException(404, "hospital not found")
     return hospital_out(h)
+
+
+@app.post("/cases")
+def create_case(body: CaseIn, session: Session = Depends(get_session)):
+    """Rank hospitals for a new patient and store the case.
+
+    Returns the full explanation: severity, matched rules, must-haves, the
+    ranked list with score breakdowns and reasons, and the excluded hospitals.
+    """
+    hospitals = list(session.scalars(select(Hospital)))
+    etas = fallback_etas(body.lat, body.lon, hospitals)  # OSRM is added in Phase 5
+    assessment = body.assessment.model_dump()
+    result = rank_hospitals(assessment, hospitals, etas)
+
+    case = Case(lat=body.lat, lon=body.lon, assessment=assessment,
+                severity=result.severity, mode=result.mode, ranking=result.as_dict())
+    session.add(case)
+    session.commit()
+    return {"case_id": case.id, "patient_ref": case.patient_ref, **result.as_dict()}
+
+
+@app.get("/cases/{case_id}")
+def get_case(case_id: str, session: Session = Depends(get_session)):
+    case = session.get(Case, case_id)
+    if case is None:
+        raise HTTPException(404, "case not found")
+    return {"case_id": case.id, "patient_ref": case.patient_ref, "status": case.status,
+            "lat": case.lat, "lon": case.lon, "assessment": case.assessment, **case.ranking}

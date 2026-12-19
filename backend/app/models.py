@@ -1,7 +1,8 @@
-"""ORM models. Later phases add Case, AcceptanceRequest and EventLog here."""
+"""ORM models. Phase 4 adds AcceptanceRequest and EventLog here."""
+import secrets
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, DateTime, Float, Integer, String
+from sqlalchemy import JSON, Boolean, DateTime, Float, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .db import Base
@@ -54,3 +55,24 @@ class Hospital(Base):
         if beds <= 2:
             return "limited"
         return "available"
+
+
+def temp_id(prefix: str) -> str:
+    """Short random ID like 'P-7F3A9C'. No real patient data is ever stored."""
+    return f"{prefix}-{secrets.token_hex(3).upper()}"
+
+
+class Case(Base):
+    """One crash patient, identified only by a temporary ID."""
+    __tablename__ = "cases"
+
+    id: Mapped[str] = mapped_column(String(12), primary_key=True, default=lambda: temp_id("C"))
+    patient_ref: Mapped[str] = mapped_column(String(12), default=lambda: temp_id("P"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    lat: Mapped[float] = mapped_column(Float)
+    lon: Mapped[float] = mapped_column(Float)
+    assessment: Mapped[dict] = mapped_column(JSON)
+    severity: Mapped[str] = mapped_column(String(10))
+    mode: Mapped[str] = mapped_column(String(30))
+    ranking: Mapped[dict] = mapped_column(JSON)   # full RankingResult, for the explanation
+    status: Mapped[str] = mapped_column(String(20), default="ranked")
