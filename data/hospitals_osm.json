@@ -1,0 +1,594 @@
+[
+  {
+    "osm_id": "node/7479937227",
+    "name": "Aarogyadham Super Speciality Hospital",
+    "type": "unknown",
+    "lat": 30.319161,
+    "lon": 78.043017,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "way/825078065",
+    "name": "All India Institute of Medical Sciences, Rishikesh",
+    "type": "government",
+    "lat": 30.077993,
+    "lon": 78.284032,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6955008110",
+    "name": "Ananda Hospital",
+    "type": "unknown",
+    "lat": 30.291169,
+    "lon": 78.057991,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6954999767",
+    "name": "Archana Hospital & Lithotripsy Centre",
+    "type": "unknown",
+    "lat": 30.332479,
+    "lon": 78.022309,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/10790105930",
+    "name": "Archit Clinic",
+    "type": "private",
+    "lat": 30.335224,
+    "lon": 78.015935,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6953276771",
+    "name": "Ashadeep Hospital",
+    "type": "unknown",
+    "lat": 30.318444,
+    "lon": 78.029054,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/1887554875",
+    "name": "Ashirwad Hospital",
+    "type": "unknown",
+    "lat": 30.332898,
+    "lon": 78.008616,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/1887561123",
+    "name": "Astha Hospital",
+    "type": "unknown",
+    "lat": 30.332968,
+    "lon": 78.010112,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6952147102",
+    "name": "Ayurmax Multispeciality Hospital",
+    "type": "unknown",
+    "lat": 30.323608,
+    "lon": 78.014713,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6952161744",
+    "name": "Bhandari Hospital",
+    "type": "unknown",
+    "lat": 30.469436,
+    "lon": 77.766729,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "way/742634686",
+    "name": "Bharadwaj Hospital and Maternity Home",
+    "type": "unknown",
+    "lat": 30.09814,
+    "lon": 78.287965,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6951951139",
+    "name": "CHC Doiwala",
+    "type": "government",
+    "lat": 30.179823,
+    "lon": 78.123208,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/1854105148",
+    "name": "CMI",
+    "type": "unknown",
+    "lat": 30.312189,
+    "lon": 78.047488,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6951957224",
+    "name": "Chauhan Hospital",
+    "type": "unknown",
+    "lat": 30.471965,
+    "lon": 77.776708,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "way/742885990",
+    "name": "Dashmesh Hospital and Sandhu Surgicial Center",
+    "type": "unknown",
+    "lat": 30.11202,
+    "lon": 78.293513,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6581821447",
+    "name": "Deen Dayal Upadhyay hospital",
+    "type": "unknown",
+    "lat": 30.320778,
+    "lon": 78.057667,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7479937262",
+    "name": "Doon Public Hospital",
+    "type": "unknown",
+    "lat": 30.271352,
+    "lon": 78.080758,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6957204721",
+    "name": "Doon Valley Hospital",
+    "type": "unknown",
+    "lat": 30.311998,
+    "lon": 78.048001,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7479937286",
+    "name": "Dr. Ajay Sharma Hospital",
+    "type": "unknown",
+    "lat": 30.317443,
+    "lon": 78.046923,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/11778269180",
+    "name": "Dr. Vineet Kala",
+    "type": "unknown",
+    "lat": 30.299422,
+    "lon": 78.052081,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7479937323",
+    "name": "Fortis Escorts Hospital, Dehradun",
+    "type": "unknown",
+    "lat": 30.320661,
+    "lon": 78.057667,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/1697822276",
+    "name": "General Hospital",
+    "type": "unknown",
+    "lat": 30.319395,
+    "lon": 78.050318,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7479937229",
+    "name": "Ghavle Hospital",
+    "type": "unknown",
+    "lat": 30.268688,
+    "lon": 78.078742,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/4254504792",
+    "name": "Government Doon Hospital",
+    "type": "government",
+    "lat": 30.3196,
+    "lon": 78.042298,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7127949336",
+    "name": "Government Hospital Chakrata",
+    "type": "government",
+    "lat": 30.705156,
+    "lon": 77.854791,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7121752304",
+    "name": "Government Hospital Mehuwala",
+    "type": "government",
+    "lat": 30.311503,
+    "lon": 77.982168,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7127949278",
+    "name": "Government Hospital Tiuni",
+    "type": "government",
+    "lat": 30.942939,
+    "lon": 77.847976,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7121752353",
+    "name": "Government Hospital premnagar Dehradun",
+    "type": "government",
+    "lat": 30.33549,
+    "lon": 77.966827,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7479937300",
+    "name": "Government Hospital, Dehradun",
+    "type": "government",
+    "lat": 30.337864,
+    "lon": 77.959385,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/8236527614",
+    "name": "Government Hospital, Rahat",
+    "type": "government",
+    "lat": 30.334201,
+    "lon": 78.081247,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6951991798",
+    "name": "Govind Hospital, Dehradun",
+    "type": "unknown",
+    "lat": 30.282846,
+    "lon": 78.068523,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "way/1223536930",
+    "name": "Graphic Era Institue Of Medical Sciences",
+    "type": "private",
+    "lat": 30.350465,
+    "lon": 77.890314,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6951986574",
+    "name": "Guru Teg Bahadur Sahib Hospital",
+    "type": "unknown",
+    "lat": 30.311221,
+    "lon": 78.04785,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6951994311",
+    "name": "Healing Touch Hospital",
+    "type": "unknown",
+    "lat": 30.327126,
+    "lon": 78.065817,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6952104090",
+    "name": "Herbertpur Christian Hospital",
+    "type": "unknown",
+    "lat": 30.448316,
+    "lon": 77.755454,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "way/981252583",
+    "name": "Himalayan Institute Hospital Trust",
+    "type": "unknown",
+    "lat": 30.192659,
+    "lon": 78.165673,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/4165237313",
+    "name": "INFIRMARY",
+    "type": "unknown",
+    "lat": 30.416965,
+    "lon": 77.96767,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6952104642",
+    "name": "Jan Kalyan Hospital And Research Insititute",
+    "type": "unknown",
+    "lat": 30.331638,
+    "lon": 78.053837,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/13482147669",
+    "name": "Jawla Hospital",
+    "type": "unknown",
+    "lat": 30.323434,
+    "lon": 78.013965,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "way/742630681",
+    "name": "Joshi Surgicial and Maternity Center",
+    "type": "unknown",
+    "lat": 30.112095,
+    "lon": 78.294136,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7479937280",
+    "name": "Kailash Hospital, Dehradun",
+    "type": "unknown",
+    "lat": 30.288311,
+    "lon": 78.064203,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6952139077",
+    "name": "Kamra`s Urinary and Surgical Diseasea Centre",
+    "type": "unknown",
+    "lat": 30.314311,
+    "lon": 78.052392,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6952110670",
+    "name": "Kanishk Surgical and Super Speciality Hospital",
+    "type": "unknown",
+    "lat": 30.291798,
+    "lon": 78.050898,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6957974287",
+    "name": "Krishna Surgical Centre",
+    "type": "unknown",
+    "lat": 30.470869,
+    "lon": 77.77925,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7479937232",
+    "name": "Lakva Hospital",
+    "type": "unknown",
+    "lat": 30.346949,
+    "lon": 77.966438,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/583884416",
+    "name": "Landour Community hospital",
+    "type": "unknown",
+    "lat": 30.45898,
+    "lon": 78.095109,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6957991230",
+    "name": "Lifeline Hospital and Urology Institute",
+    "type": "private",
+    "lat": 30.295105,
+    "lon": 78.053028,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "way/621301948",
+    "name": "Max Super Speciality Hospital",
+    "type": "unknown",
+    "lat": 30.37377,
+    "lon": 78.074808,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6956686347",
+    "name": "Minocha Hospital and Maternity Home",
+    "type": "unknown",
+    "lat": 30.291959,
+    "lon": 77.99869,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "way/743357867",
+    "name": "Nirmal Ashram Hospital",
+    "type": "unknown",
+    "lat": 30.104444,
+    "lon": 78.303274,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7479937308",
+    "name": "ONGC Hospital",
+    "type": "unknown",
+    "lat": 30.335448,
+    "lon": 78.016785,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/13506691110",
+    "name": "Panacea Super Speciality Hospital Dehradun",
+    "type": "unknown",
+    "lat": 30.296368,
+    "lon": 78.055799,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6950595594",
+    "name": "Param Hospital, Dehradun",
+    "type": "unknown",
+    "lat": 30.30683,
+    "lon": 78.054047,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "way/742849500",
+    "name": "Puri Sanjivani Hospital",
+    "type": "unknown",
+    "lat": 30.11432,
+    "lon": 78.292536,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7479937218",
+    "name": "Raj Hospital And Diagnostic Centre",
+    "type": "unknown",
+    "lat": 30.352495,
+    "lon": 77.936342,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6957931047",
+    "name": "S. K. Memorial Hospital",
+    "type": "unknown",
+    "lat": 30.328824,
+    "lon": 78.052483,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "way/742423053",
+    "name": "S.P.S Government Hospital Rishikesh",
+    "type": "government",
+    "lat": 30.108729,
+    "lon": 78.29593,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6954522231",
+    "name": "SGRR Medical College hospital",
+    "type": "government",
+    "lat": 30.302969,
+    "lon": 78.021458,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/4165218454",
+    "name": "SUBHARTI HOSPITAL",
+    "type": "unknown",
+    "lat": 30.343086,
+    "lon": 77.959602,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6958050453",
+    "name": "Sakya Hospital",
+    "type": "unknown",
+    "lat": 30.379262,
+    "lon": 78.088162,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6953552525",
+    "name": "Sanjay Orthopaedic and Spine Centre",
+    "type": "unknown",
+    "lat": 30.364405,
+    "lon": 78.067751,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6953083990",
+    "name": "Sanjivani Hospital, Dehradun",
+    "type": "unknown",
+    "lat": 30.324721,
+    "lon": 78.005057,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6953301797",
+    "name": "Sharda Surgical and Urology Centre",
+    "type": "unknown",
+    "lat": 30.315342,
+    "lon": 78.051201,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6954513193",
+    "name": "Shed Hospital",
+    "type": "unknown",
+    "lat": 30.177395,
+    "lon": 78.129549,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6954506663",
+    "name": "Shivanjan Hospital",
+    "type": "unknown",
+    "lat": 30.312506,
+    "lon": 78.021951,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6950590506",
+    "name": "Shri Mahant Indiresh Hospital",
+    "type": "unknown",
+    "lat": 30.304785,
+    "lon": 78.020903,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "way/743251353",
+    "name": "Sri Krishna Sewa Ashram Hospital",
+    "type": "unknown",
+    "lat": 30.107771,
+    "lon": 78.300582,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/7121752339",
+    "name": "St. Marry Hospital Mussoorie",
+    "type": "unknown",
+    "lat": 30.456428,
+    "lon": 78.08091,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "way/1408335029",
+    "name": "St. Paul Hospital",
+    "type": "unknown",
+    "lat": 30.269848,
+    "lon": 77.997436,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6950590580",
+    "name": "Surya Hospital, Dehradun",
+    "type": "unknown",
+    "lat": 30.290937,
+    "lon": 78.049848,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/3709894659",
+    "name": "Synergy Hospital;Synergy Institute Of Medical Science",
+    "type": "unknown",
+    "lat": 30.338098,
+    "lon": 78.013544,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/11718292127",
+    "name": "VAISH NURSING HOME",
+    "type": "unknown",
+    "lat": 30.33216,
+    "lon": 78.059553,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/2054741736",
+    "name": "Wynberg Health Center",
+    "type": "unknown",
+    "lat": 30.448808,
+    "lon": 78.090169,
+    "district": "Dehradun"
+  },
+  {
+    "osm_id": "node/6950904473",
+    "name": "Yash Respiratory and Medical Disease Centre",
+    "type": "unknown",
+    "lat": 30.316354,
+    "lon": 78.054412,
+    "district": "Dehradun"
+  }
+]
