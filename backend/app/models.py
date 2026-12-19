@@ -1,8 +1,8 @@
-"""ORM models. Phase 4 adds AcceptanceRequest and EventLog here."""
+"""ORM models: Hospital, Case, AcceptanceRequest, EventLog."""
 import secrets
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, Integer, String
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .db import Base
@@ -74,5 +74,50 @@ class Case(Base):
     assessment: Mapped[dict] = mapped_column(JSON)
     severity: Mapped[str] = mapped_column(String(10))
     mode: Mapped[str] = mapped_column(String(30))
-    ranking: Mapped[dict] = mapped_column(JSON)   # full RankingResult, for the explanation
-    status: Mapped[str] = mapped_column(String(20), default="ranked")
+    ranking: Mapped[dict] = mapped_column(JSON)   # current RankingResult, for the explanation
+    # requesting / confirmed / reallocating / awaiting_crew_approval /
+    # exhausted / arrived / closed
+    status: Mapped[str] = mapped_column(String(30), default="requesting")
+
+    # Times below are Unix timestamps in seconds (same clock as the state machine).
+    flow_no: Mapped[int] = mapped_column(Integer, default=1)  # 2+ after each reallocation
+    fallback_hospital_id: Mapped[int | None] = mapped_column(Integer, nullable=True)  # nearest ER
+    confirmed_hospital_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    proposed_hospital_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    recommended_hospital_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    confirmed_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    expected_arrival: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # Where the ambulance was when the current ranking was made (pickup point,
+    # or the estimated position at reallocation time).
+    origin_lat: Mapped[float | None] = mapped_column(Float, nullable=True)
+    origin_lon: Mapped[float | None] = mapped_column(Float, nullable=True)
+    flags: Mapped[list] = mapped_column(JSON, default=list)  # extra coordinator warnings
+
+
+class AcceptanceRequest(Base):
+    """One hospital asked to take one patient (one row per flow)."""
+    __tablename__ = "acceptance_requests"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    case_id: Mapped[str] = mapped_column(ForeignKey("cases.id"), index=True)
+    flow_no: Mapped[int] = mapped_column(Integer)
+    hospital_id: Mapped[int] = mapped_column(Integer, index=True)
+    rank: Mapped[int] = mapped_column(Integer)
+    batch: Mapped[int] = mapped_column(Integer)
+    state: Mapped[str] = mapped_column(String(20))
+    sent_at: Mapped[float] = mapped_column(Float)
+    responded_at: Mapped[float | None] = mapped_column(Float, nullable=True)
+    reason: Mapped[str | None] = mapped_column(String(200), nullable=True)
+
+
+class EventLog(Base):
+    """Every state change, with a timestamp. Append-only."""
+    __tablename__ = "event_log"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    case_id: Mapped[str | None] = mapped_column(String(12), index=True, nullable=True)
+    flow_no: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    at: Mapped[float] = mapped_column(Float)          # Unix seconds
+    kind: Mapped[str] = mapped_column(String(40))
+    hospital_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    detail: Mapped[str] = mapped_column(String(300), default="")

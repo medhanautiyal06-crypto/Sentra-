@@ -41,3 +41,22 @@ class CaseIn(BaseModel):
     lat: float = Field(ge=-90, le=90)
     lon: float = Field(ge=-180, le=180)
     assessment: Assessment
+
+
+class ResponseIn(BaseModel):
+    hospital_id: int
+    accept: bool
+    reason: str | None = Field(default=None, max_length=200)
+
+
+class HospitalStatusIn(BaseModel):
+    """Fields the hospital desk can change. Anything left out stays as it is."""
+    icu_beds_free: int | None = Field(default=None, ge=0, le=500)
+    er_beds_free: int | None = Field(default=None, ge=0, le=500)
+    has_ct: bool | None = None
+    neurosurgeon_on_duty: bool | None = None
+    emergency_surgery: bool | None = None
+    blood_bank: bool | None = None
+    orthopaedics: bool | None = None
+    has_xray: bool | None = None
+    operation_theatre: bool | None = None

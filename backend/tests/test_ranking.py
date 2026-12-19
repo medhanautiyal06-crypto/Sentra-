@@ -74,3 +74,11 @@ def test_stale_status_lowers_the_score():
     r = rank_hospitals(HEAD, [fresh, stale], etas(h1=10, h2=10), now=NOW)
     assert ids(r) == [1, 2]
     assert "(stale)" in r.ranked[1].reasons[-1]
+
+
+def test_full_hospital_is_never_ranked_even_if_rules_do_not_need_beds():
+    # The fracture rule needs X-ray + orthopaedics only, not a bed.
+    hs = [make_hospital(1, er_beds_free=0, icu_beds_free=0), make_hospital(2)]
+    r = rank_hospitals(FRACTURE, hs, etas(h1=5, h2=20), now=NOW)
+    assert ids(r) == [2]
+    assert "hospital is full" in r.excluded[0]["reasons"][0]

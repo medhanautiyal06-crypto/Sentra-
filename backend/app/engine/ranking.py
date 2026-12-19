@@ -72,6 +72,10 @@ def status_age_hours(hospital, now: datetime) -> float:
     return (now - updated).total_seconds() / 3600
 
 
+def is_full(hospital) -> bool:
+    return hospital.er_beds_free == 0 and hospital.icu_beds_free == 0
+
+
 def _needs_icu(t: TriageResult) -> bool:
     return "icu_bed" in t.must_have
 
@@ -128,10 +132,17 @@ def rank_hospitals(assessment: dict, hospitals: list, etas: dict[int, Eta],
     limit = config["time_limits_min"][t.severity]
     flags = list(t.flags)
 
+    # 0. A full hospital (no free ER and no free ICU bed) cannot take any
+    #    patient, whatever the injury. This is what "mark hospital full" relies on.
+    excluded = [{"hospital_id": h.id, "name": h.name,
+                 "reasons": ["excluded: hospital is full (no free ER or ICU bed)"]}
+                for h in hospitals if is_full(h)]
+    open_hospitals = [h for h in hospitals if not is_full(h)]
+
     # 1. Must-have filter.
-    capable, missing = filter_hospitals(hospitals, t.must_have)
-    excluded = [{"hospital_id": h.id, "name": h.name, "reasons": ["excluded: " + r for r in reasons]}
-                for h, reasons in missing]
+    capable, missing = filter_hospitals(open_hospitals, t.must_have)
+    excluded += [{"hospital_id": h.id, "name": h.name, "reasons": ["excluded: " + r for r in reasons]}
+                 for h, reasons in missing]
 
     # 2. Time limit.
     inside = [h for h in capable if etas[h.id].minutes <= limit]

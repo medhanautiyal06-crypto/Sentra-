@@ -8,7 +8,18 @@ async function request(path, options = {}) {
   return res.json()
 }
 
+const post = (path, body) => request(path, { method: 'POST', body: JSON.stringify(body ?? {}) })
+
 export const api = {
   hospitals: () => request('/hospitals'),
   hospital: (id) => request(`/hospitals/${id}`),
+  updateStatus: (id, changes) =>
+    request(`/hospitals/${id}/status`, { method: 'PATCH', body: JSON.stringify(changes) }),
+  markFull: (id) => post(`/hospitals/${id}/full`),
+  cases: () => request('/cases'),
+  case: (id) => request(`/cases/${id}`),
+  createCase: (body) => post('/cases', body),
+  respond: (caseId, hospitalId, accept, reason) =>
+    post(`/cases/${caseId}/responses`, { hospital_id: hospitalId, accept, reason }),
+  approveReallocation: (caseId) => post(`/cases/${caseId}/approve-reallocation`),
 }
