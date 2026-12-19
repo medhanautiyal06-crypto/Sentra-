@@ -140,7 +140,9 @@ export default function Hospital() {
       <div className="page-head">
         <h1>Hospital desk</h1>
         <select value={hospitalId} onChange={(e) => navigate(`/hospital/${e.target.value}`)}>
-          {hospitals.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}
+          {[...hospitals].sort((a, b) => a.name.localeCompare(b.name)).map((h) => (
+            <option key={h.id} value={h.id}>{h.name}</option>
+          ))}
         </select>
         <LiveDot connected={connected} />
       </div>
