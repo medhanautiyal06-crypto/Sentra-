@@ -3,6 +3,7 @@ import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -12,11 +13,13 @@ from .acceptance.runner import run_ticks
 from .acceptance.service import CaseService
 from .db import Base, SessionLocal, engine, get_session
 from .models import STALE_AFTER_HOURS, EventLog, Hospital
+from .routing.osrm import OsrmClient
 from .schemas import CaseIn, HospitalOut, HospitalStatusIn, ResponseIn
 from .seed_loader import load_hospitals
 from .ws import ConnectionManager
 
-service = CaseService()
+osrm = OsrmClient()
+service = CaseService(eta_provider=osrm.etas, route_provider=osrm.route)
 manager = ConnectionManager()
 
 
@@ -33,7 +36,7 @@ async def lifespan(_app: FastAPI):
     ticker.cancel()
 
 
-app = FastAPI(title="LifeLink API", version="0.4.0", lifespan=lifespan)
+app = FastAPI(title="LifeLink API", version="0.5.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -119,7 +122,10 @@ async def create_case(body: CaseIn):
     ranked list with score breakdowns and reasons, the excluded hospitals,
     and the live request states.
     """
-    snapshot, messages = service.create_case(body.lat, body.lon, body.assessment.model_dump())
+    # OSRM can take a second or more, so fetch travel times in a worker
+    # thread; the timers and WebSockets keep running meanwhile.
+    etas = await run_in_threadpool(service.compute_etas, body.lat, body.lon)
+    snapshot, messages = service.create_case(body.lat, body.lon, body.assessment.model_dump(), etas)
     await manager.broadcast(messages)
     return snapshot
 
@@ -136,6 +142,22 @@ def get_case(case_id: str):
     if snapshot is None:
         raise HTTPException(404, "case not found")
     return snapshot
+
+
+@app.get("/cases/{case_id}/route")
+def case_route(case_id: str):
+    """Road geometry from the ambulance to its destination, for the map.
+    Says which method made it: "osrm" (road route) or "fallback" (straight line)."""
+    route = service.route_for(case_id)
+    if route is None:
+        raise HTTPException(404, "case not found")
+    return route
+
+
+@app.get("/routing/status")
+def routing_status():
+    return {"osrm_enabled": osrm.enabled, "osrm_url": osrm.base_url,
+            "in_cooldown": osrm.clock() < osrm.down_until, "requests_made": osrm.requests_made}
 
 
 @app.post("/cases/{case_id}/responses")

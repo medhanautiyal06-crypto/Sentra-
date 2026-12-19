@@ -117,3 +117,14 @@ def test_confirmed_case_is_marked_arrived_after_eta():
     clock["now"] += top["eta_min"] * 60 / 10 + 1
     svc.tick()
     assert svc.case(case["case_id"])["status"] == "arrived"
+
+
+def test_route_endpoint_reports_its_method():
+    with TestClient(app) as client:
+        case = client.post("/cases", json=BODY).json()
+        top = case["requests"][0]["hospital_id"]
+        client.post(f"/cases/{case['case_id']}/responses", json={"hospital_id": top, "accept": True})
+        route = client.get(f"/cases/{case['case_id']}/route").json()
+    assert route["hospital_id"] == top
+    assert route["method"] == "fallback"  # OSRM is disabled in tests
+    assert len(route["coordinates"]) >= 2

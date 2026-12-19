@@ -26,3 +26,7 @@ OSRM_URL = os.environ.get("OSRM_URL", "https://router.project-osrm.org")
 CORS_ORIGINS = os.environ.get(
     "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
 ).split(",")
+
+# Set OSRM_ENABLED=0 to always use the fallback estimate (tests do this, so
+# they never depend on the network).
+OSRM_ENABLED = os.environ.get("OSRM_ENABLED", "1") not in ("0", "false", "no")

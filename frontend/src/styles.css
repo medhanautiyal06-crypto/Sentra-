@@ -112,3 +112,36 @@ body { margin: 0; }
 .chips { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.75rem; margin: 0.4rem 0; }
 .patient-icon { color: #c8102e; font-size: 20px; font-weight: 900; text-align: center; line-height: 22px;
   background: #fff; border: 2px solid #c8102e; border-radius: 50%; }
+
+/* Ambulance (phone first) */
+.phone { max-width: 520px; }
+.amb-step h2 { font-size: 1.05rem; margin: 1rem 0 0.5rem; }
+.big-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.big-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.big {
+  min-height: 64px; font-size: 1.1rem; font-weight: 700; border-radius: 12px;
+  border: 2px solid var(--border); background: var(--panel); color: var(--text); cursor: pointer;
+}
+.big.on { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.big.on.yes { background: var(--ok); border-color: var(--ok); }
+.big.on.no { background: var(--accent); border-color: var(--accent); }
+.big.submit { width: 100%; margin-top: 1rem; background: var(--accent); border-color: var(--accent); color: #fff; font-size: 1.25rem; }
+.big:disabled { opacity: 0.45; cursor: default; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
+.preset { border: 1px solid var(--border); background: var(--panel); border-radius: 999px; padding: 0.45rem 0.8rem; font-size: 0.9rem; cursor: pointer; }
+.preset.on { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.amb-map { height: 320px; border-radius: 10px; border: 1px solid var(--border); margin-top: 0.75rem; }
+.small-map { height: 200px; margin-top: 0; }
+.center { text-align: center; margin-top: 0.4rem; }
+
+.banner { border-radius: 10px; padding: 0.8rem 1rem; margin: 0.75rem 0; }
+.banner .dest { font-size: 1.35rem; font-weight: 800; margin: 0.15rem 0; }
+.banner .eta { font-size: 1.05rem; font-weight: 600; }
+.ok-banner { background: #dcf3e5; color: #11502c; }
+.done { background: #eceff3; }
+.wait { background: #fff4e0; color: #8a5300; font-weight: 600; }
+.danger { background: #fde2e4; color: #7a0a1b; }
+.realloc { background: #e0ecff; color: #1e3a8a; border: 2px solid #1d4ed8; }
+.requests li { display: flex; justify-content: space-between; gap: 0.5rem; border-bottom: 1px solid var(--border); padding: 0.35rem 0; font-size: 0.9rem; }
+.why { margin: 0.5rem 0; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.75rem; }
+.why summary { cursor: pointer; font-weight: 600; }

@@ -22,6 +22,7 @@ from ..db import SessionLocal
 from ..engine.ranking import rank_hospitals
 from ..models import AcceptanceRequest, Case, EventLog, Hospital
 from ..routing.eta import fallback_etas
+from ..routing.osrm import point_along
 from .machine import (AWAITING_CREW, CONFIRMED, EXHAUSTED, RELEASED, WAITING,
                       AcceptanceFlow, Event, Timers)
 
@@ -34,23 +35,32 @@ def iso(ts: float | None) -> str | None:
 
 class CaseService:
     def __init__(self, session_factory=SessionLocal, clock=time.time,
-                 demo_speed: float = settings.DEMO_SPEED, eta_provider=fallback_etas):
+                 demo_speed: float = settings.DEMO_SPEED, eta_provider=fallback_etas,
+                 route_provider=None):
         cfg = config_loader.scoring()["acceptance"]
         self.timers = Timers(cfg["response_timeout_s"], cfg["late_accept_wait_s"]).scaled(demo_speed)
         self.fan_out = cfg["fan_out"]
         self.demo_speed = demo_speed
         self.session_factory = session_factory
         self.clock = clock
-        self.eta_provider = eta_provider  # Phase 5 swaps in OSRM
+        self.eta_provider = eta_provider      # OSRM table, or the fallback estimate
+        self.route_provider = route_provider  # OSRM route geometry (optional)
         self.flows: dict[str, AcceptanceFlow] = {}
 
     # ================================================================ public
-    def create_case(self, lat: float, lon: float, assessment: dict) -> tuple[dict, list[dict]]:
+    def compute_etas(self, lat: float, lon: float) -> dict:
+        """Travel times to every hospital. May call OSRM (slow), so the API
+        runs this in a worker thread, before create_case()."""
+        with self.session_factory() as s:
+            return self.eta_provider(lat, lon, list(s.scalars(select(Hospital))))
+
+    def create_case(self, lat: float, lon: float, assessment: dict,
+                    etas: dict | None = None) -> tuple[dict, list[dict]]:
         """Rank hospitals, store the case and send the first requests."""
         now = self.clock()
         with self.session_factory() as s:
             hospitals = list(s.scalars(select(Hospital)))
-            etas = self.eta_provider(lat, lon, hospitals)
+            etas = etas or self.eta_provider(lat, lon, hospitals)
             result = rank_hospitals(assessment, hospitals, etas)
             case = Case(lat=lat, lon=lon, origin_lat=lat, origin_lon=lon, assessment=assessment,
                         severity=result.severity, mode=result.mode, ranking=result.as_dict(),
@@ -212,17 +222,32 @@ class CaseService:
     def estimated_position(self, case: Case, now: float, hospital: Hospital | None) -> tuple[float, float]:
         """Where the ambulance probably is now.
 
-        SIMULATED: we have no live GPS, so we move it in a straight line from
-        its origin towards the confirmed hospital, in proportion to the time
-        elapsed on the demo clock (capped at 95% of the way).
+        SIMULATED: we have no live GPS. We move the ambulance along its road
+        route (or a straight line if there is no route) in proportion to the
+        time elapsed on the demo clock, capped at 95% of the way.
         """
         if hospital is None or not (case.confirmed_at and case.expected_arrival):
             return case.origin_lat, case.origin_lon
-        h = hospital
         total = max(case.expected_arrival - case.confirmed_at, 1e-6)
         frac = min(max((now - case.confirmed_at) / total, 0), 0.95)
-        return (case.origin_lat + (h.lat - case.origin_lat) * frac,
-                case.origin_lon + (h.lon - case.origin_lon) * frac)
+        line = [[case.origin_lat, case.origin_lon], [hospital.lat, hospital.lon]]
+        if self.route_provider:
+            line = self.route_provider(case.origin_lat, case.origin_lon, hospital.lat, hospital.lon)["coordinates"]
+        return point_along(line, frac)
+
+    def route_for(self, case_id: str) -> dict | None:
+        """Road route from the ambulance's origin to its current target."""
+        with self.session_factory() as s:
+            case = s.get(Case, case_id)
+            if case is None:
+                return None
+            target_id = case.confirmed_hospital_id or case.proposed_hospital_id or case.recommended_hospital_id
+            h = s.get(Hospital, target_id) if target_id else None
+            if h is None:
+                return {"coordinates": [], "method": None, "hospital_id": None}
+            provider = self.route_provider or (lambda a, b, c, d: {
+                "coordinates": [[a, b], [c, d]], "duration_min": None, "distance_km": None, "method": "fallback"})
+            return {**provider(case.origin_lat, case.origin_lon, h.lat, h.lon), "hospital_id": h.id}
 
     def _reallocate_away_from(self, s: Session, hospital_id: int, now: float) -> list[dict]:
         """The hospital is full: re-rank every patient still heading there."""

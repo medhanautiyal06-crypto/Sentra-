@@ -18,6 +18,7 @@ export const api = {
   markFull: (id) => post(`/hospitals/${id}/full`),
   cases: () => request('/cases'),
   case: (id) => request(`/cases/${id}`),
+  route: (id) => request(`/cases/${id}/route`),
   createCase: (body) => post('/cases', body),
   respond: (caseId, hospitalId, accept, reason) =>
     post(`/cases/${caseId}/responses`, { hospital_id: hospitalId, accept, reason }),
