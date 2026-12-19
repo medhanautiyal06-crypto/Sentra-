@@ -37,3 +37,21 @@ body { margin: 0; }
 .role-picker select { font-size: 0.9rem; padding: 0.2rem; }
 
 .page { padding: 1rem; max-width: 1200px; margin: 0 auto; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.8rem; }
+.error { color: var(--accent); }
+
+/* Coordinator map */
+.map-page { max-width: none; }
+.map-header { display: flex; align-items: baseline; gap: 1.5rem; flex-wrap: wrap; }
+.map-header h1 { margin: 0 0 0.5rem; }
+.legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 0.3rem; vertical-align: -1px; }
+.stale-dot { background: #fff; border: 2px dashed #6b7280; width: 10px; height: 10px; }
+.map { height: calc(100vh - 160px); min-height: 400px; border-radius: 8px; border: 1px solid var(--border); }
+
+.popup table { border-collapse: collapse; margin: 0.3rem 0; font-size: 0.8rem; }
+.popup td { padding: 1px 8px 1px 0; }
+.sim-note { font-size: 0.7rem; color: var(--warn); font-weight: 600; margin-top: 0.2rem; }
+.stale-text { color: var(--accent); font-weight: 600; }
