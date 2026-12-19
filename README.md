@@ -385,10 +385,10 @@ Potential future improvements include:
 
 ### Team Members
 
-- [Member 1]
-- [Member 2]
-- [Member 3]
-- [Member 4]
+- Medha Nautiyal
+- Anmol Gupta
+- Shreya Tripathi
+- Ankit Kumar
 
 ---
 
